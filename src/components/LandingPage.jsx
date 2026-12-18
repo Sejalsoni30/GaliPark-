@@ -24,6 +24,7 @@ import {
 import { LANDING_COPY } from '../i18n/landingTranslations';
 import HeroParkingBg from './HeroParkingBg';
 import DemoVideoPlayer from './DemoVideoPlayer';
+import MarshalVideoCard from './MarshalVideoCard';
 
 export default function LandingPage({ lang, onOpenApp }) {
   const [bgPaused, setBgPaused] = useState(false);
@@ -280,13 +281,7 @@ export default function LandingPage({ lang, onOpenApp }) {
         </div>
 
         <div className="space-y-3">
-          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
-            <img
-              src="/images/marshal-shopkeeper.jpg"
-              alt="Local Nagpur shopkeeper acting as a GaliPark Marshal outside a clean side-lane storefront"
-              className="w-full h-52 object-cover"
-            />
-          </div>
+          <MarshalVideoCard lang={lang} />
 
           <div className="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
             <div className="flex items-center justify-between">
