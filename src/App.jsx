@@ -293,7 +293,7 @@ export default function App() {
         <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
           <div>
             <strong className="text-slate-900">GaliPark Nagpur</strong> —{' '}
-            <em>&ldquo;Main road nahi, gali mein park karo.&rdquo;</em> • Team: Sejal Soni &amp; Meghansh Jhedu.
+            <em>&ldquo;Main road nahi, gali mein park karo.&rdquo;</em> • Team Kinetix: Sejal Soni &amp; Meghansh Jhedu.
           </div>
           <div className="text-[11px]">
             Map data &copy; OpenStreetMap contributors • India DPDP Act 2023 aligned.

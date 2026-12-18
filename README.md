@@ -3,7 +3,7 @@
 > **"Main road nahi, gali mein park karo."** | *"Your parking friend in every lane."*  
 > **One-line impact claim:** *Turn invisible lanes into visible parking.*
 
-**Team:** Sejal Soni & Meghansh Jhedu  
+**Team Kinetix:** Sejal Soni & Meghansh Jhedu  
 **Target Stakeholders:** Drivers & two-wheeler riders, main-street shopkeepers, side-lane residents, Nagpur Municipal Corporation (NMC), and Nagpur City Traffic Police.
 
 ---
