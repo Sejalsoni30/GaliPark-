@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Printer, QrCode, ShieldCheck } from 'lucide-react';
+import GaliParkLogo from './GaliParkLogo';
 
 export default function QRStickerView({ lanes }) {
   const [selectedId, setSelectedId] = useState(lanes[0]?.id || '');
@@ -36,9 +37,7 @@ export default function QRStickerView({ lanes }) {
         <div className="bg-white border-4 border-orange-600 rounded-3xl p-6 shadow-md text-center space-y-4 max-w-md mx-auto">
           <div className="flex items-center justify-between border-b border-slate-200 pb-3">
             <div className="flex items-center gap-2">
-              <div className="w-8 h-8 rounded-lg bg-orange-600 text-white font-black flex items-center justify-center text-sm">
-                G
-              </div>
+              <GaliParkLogo className="w-9 h-9 shrink-0" />
               <div className="text-left">
                 <div className="text-base font-extrabold text-slate-900 leading-none">
                   GaliPark

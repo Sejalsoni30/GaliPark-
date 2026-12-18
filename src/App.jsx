@@ -19,6 +19,7 @@ import DashboardView from './components/DashboardView';
 import WhatsAppMockup from './components/WhatsAppMockup';
 import QRStickerView from './components/QRStickerView';
 import BlueprintView from './components/BlueprintView';
+import GaliParkLogo from './components/GaliParkLogo';
 
 export default function App() {
   const [lang, setLang] = useState('en');
@@ -137,25 +138,7 @@ export default function App() {
             className="flex items-center gap-3 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 rounded-xl"
             aria-label="GaliPark Home"
           >
-            <svg viewBox="0 0 40 40" className="w-10 h-10 shrink-0" aria-hidden="true">
-              <rect width="40" height="40" rx="11" fill="#EA580C" />
-              <path
-                d="M20 7C14.48 7 10 11.48 10 17c0 7.2 10 16 10 16s10-8.8 10-16c0-5.52-4.48-10-10-10z"
-                fill="#FFFFFF"
-                fillOpacity="0.18"
-              />
-              <text
-                x="20"
-                y="24"
-                textAnchor="middle"
-                fill="#FFFFFF"
-                fontSize="16"
-                fontWeight="900"
-                fontFamily="Inter, sans-serif"
-              >
-                GP
-              </text>
-            </svg>
+            <GaliParkLogo className="w-10 h-10 shrink-0 shadow-xs rounded-xl" />
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
