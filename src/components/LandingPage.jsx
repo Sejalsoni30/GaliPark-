@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   MapPin,
   PlayCircle,
@@ -19,72 +19,127 @@ import {
   Car,
   Pause,
   Play,
+  Film,
 } from 'lucide-react';
 import { LANDING_COPY } from '../i18n/landingTranslations';
 import HeroParkingBg from './HeroParkingBg';
+import DemoVideoPlayer from './DemoVideoPlayer';
 
 export default function LandingPage({ lang, onOpenApp }) {
-  const [bgPaused, setBgPaused] = React.useState(false);
+  const [bgPaused, setBgPaused] = useState(false);
+  const [showVideo, setShowVideo] = useState(false);
   const c = LANDING_COPY[lang];
 
   return (
     <div className="space-y-12 sm:space-y-16 pb-12">
-      {/* 1. HERO SECTION */}
+      {showVideo && (
+        <DemoVideoPlayer
+          onClose={() => setShowVideo(false)}
+          onOpenApp={onOpenApp}
+        />
+      )}
+
+      {/* 1. LIGHT, BRIGHT HERO SECTION WITH DAYLIGHT IMAGE + LIVE MOTION + DEMO VIDEO */}
       <section
         aria-label="Hero"
-        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800"
+        className="relative overflow-hidden bg-white rounded-3xl p-6 sm:p-10 shadow-md border border-orange-200/80"
       >
-        <HeroParkingBg paused={bgPaused} />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/45 pointer-events-none"
+        {/* Daylight Nagpur Gali Image Background */}
+        <img
+          src="/images/hero-nagpur-gali.jpg"
+          alt="Bright daylight view of a Nagpur commercial street and neat side-lane two-wheeler parking"
+          className="absolute inset-0 w-full h-full object-cover object-center opacity-35 pointer-events-none"
         />
 
-        <button
-          type="button"
-          onClick={() => setBgPaused((p) => !p)}
-          aria-label={bgPaused ? 'Play background animation' : 'Pause background animation'}
-          className="relative z-10 float-right inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-xs cursor-pointer"
-        >
-          {bgPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
-          {bgPaused ? 'Play' : 'Live Motion'}
-        </button>
+        {/* Animated Street-to-Gali Motion Canvas */}
+        <HeroParkingBg paused={bgPaused} />
 
-        <div className="relative z-10 max-w-3xl space-y-5">
-          <span className="inline-flex items-center gap-2 bg-orange-600/20 border border-orange-500/40 text-orange-300 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
-            <MapPin className="w-4 h-4 text-orange-400" aria-hidden="true" />
-            {c.heroBadge}
-          </span>
+        {/* Light, High-Contrast Gradient Veil */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-orange-50/45 pointer-events-none"
+        />
 
-          <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-            {c.heroTitle}
-          </h2>
+        <div className="relative z-10 flex justify-end mb-2">
+          <button
+            type="button"
+            onClick={() => setBgPaused((p) => !p)}
+            aria-label={bgPaused ? 'Play background animation' : 'Pause background animation'}
+            className="inline-flex items-center gap-1 bg-white/90 hover:bg-white border border-slate-300 text-slate-800 text-[11px] font-bold px-3 py-1 rounded-full shadow-xs cursor-pointer"
+          >
+            {bgPaused ? <Play className="w-3 h-3 text-orange-600" aria-hidden="true" /> : <Pause className="w-3 h-3 text-orange-600" aria-hidden="true" />}
+            {bgPaused ? 'Play Motion' : 'Live Street Motion'}
+          </button>
+        </div>
 
-          <p className="text-base sm:text-xl text-slate-200 leading-relaxed">
-            {c.heroSubtitle}
-          </p>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <span className="inline-flex items-center gap-2 bg-orange-100 border border-orange-300 text-orange-900 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full">
+              <MapPin className="w-4 h-4 text-orange-600" aria-hidden="true" />
+              {c.heroBadge}
+            </span>
 
-          <div className="flex flex-wrap items-center gap-3 pt-2">
-            <button
-              onClick={() => onOpenApp('map')}
-              className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white text-white text-base font-extrabold px-6 py-3.5 rounded-xl shadow-md transition cursor-pointer"
-            >
-              <MapPin className="w-5 h-5" aria-hidden="true" />
-              {c.ctaFind}
-            </button>
+            <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-slate-900">
+              {c.heroTitle}
+            </h2>
 
-            <button
-              onClick={() => onOpenApp('whatsapp')}
-              className="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-400 text-slate-900 text-base font-bold px-6 py-3.5 rounded-xl shadow-md transition cursor-pointer"
-            >
-              <PlayCircle className="w-5 h-5 text-orange-600" aria-hidden="true" />
-              {c.ctaDemo}
-            </button>
+            <p className="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">
+              {c.heroSubtitle}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                onClick={() => onOpenApp('map')}
+                className="inline-flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-900 text-white text-base font-extrabold px-6 py-3.5 rounded-xl shadow-md transition cursor-pointer"
+              >
+                <MapPin className="w-5 h-5" aria-hidden="true" />
+                {c.ctaFind}
+              </button>
+
+              <button
+                onClick={() => setShowVideo(true)}
+                className="inline-flex items-center justify-center gap-2 bg-slate-900 hover:bg-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 text-white text-base font-bold px-6 py-3.5 rounded-xl shadow-md transition cursor-pointer"
+              >
+                <PlayCircle className="w-5 h-5 text-orange-400" aria-hidden="true" />
+                {c.ctaDemo}
+              </button>
+            </div>
+
+            <p className="text-xs sm:text-sm text-slate-600 font-semibold">
+              {c.subBrandLine}
+            </p>
           </div>
 
-          <p className="text-xs sm:text-sm text-slate-400 font-medium pt-1">
-            {c.subBrandLine}
-          </p>
+          {/* Interactive Video Preview Card */}
+          <div className="lg:col-span-5">
+            <button
+              type="button"
+              onClick={() => setShowVideo(true)}
+              className="group relative w-full rounded-2xl overflow-hidden border-2 border-white shadow-lg text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-600"
+              aria-label="Play 2-minute GaliPark demo video"
+            >
+              <img
+                src="/images/hero-nagpur-gali.jpg"
+                alt="Preview of GaliPark 2-minute Nagpur street parking walkthrough"
+                className="w-full h-52 sm:h-60 object-cover group-hover:scale-105 transition duration-300"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/25 to-transparent flex flex-col justify-between p-4">
+                <span className="self-start inline-flex items-center gap-1 bg-white/95 text-slate-900 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-xs">
+                  <Film className="w-3.5 h-3.5 text-orange-600" aria-hidden="true" />
+                  2:30 Interactive Video
+                </span>
+                <div className="flex items-center gap-3 text-white">
+                  <div className="w-11 h-11 rounded-full bg-orange-600 group-hover:bg-orange-500 flex items-center justify-center shadow-md shrink-0">
+                    <Play className="w-5 h-5 fill-white ml-0.5" aria-hidden="true" />
+                  </div>
+                  <div>
+                    <div className="text-sm font-extrabold">See How GaliPark Works</div>
+                    <div className="text-xs text-slate-200">Sitabuldi → Modi No. 1 Walkthrough</div>
+                  </div>
+                </div>
+              </div>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -98,7 +153,7 @@ export default function LandingPage({ lang, onOpenApp }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div className="bg-red-50/70 border-2 border-red-200 rounded-2xl p-5 sm:p-6 space-y-3">
+          <div className="bg-red-50/80 border-2 border-red-200 rounded-2xl p-5 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-red-800 font-extrabold text-lg">
               <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" aria-hidden="true" />
               {c.problemLeftTitle}
@@ -113,7 +168,7 @@ export default function LandingPage({ lang, onOpenApp }) {
             </ul>
           </div>
 
-          <div className="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-3">
+          <div className="bg-emerald-50/80 border-2 border-emerald-200 rounded-2xl p-5 sm:p-6 space-y-3">
             <div className="flex items-center gap-2 text-emerald-900 font-extrabold text-lg">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" aria-hidden="true" />
               {c.problemRightTitle}
@@ -194,7 +249,7 @@ export default function LandingPage({ lang, onOpenApp }) {
         </div>
       </section>
 
-      {/* 5. GALIPARK MARSHAL */}
+      {/* 5. GALIPARK MARSHAL WITH DAYLIGHT SHOPKEEPER IMAGE */}
       <section id="marshal" aria-labelledby="marshal-heading" className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
         <div className="space-y-4">
           <div className="inline-flex items-center gap-2 bg-orange-100 text-orange-800 text-xs font-extrabold px-3 py-1 rounded-full">
@@ -224,35 +279,44 @@ export default function LandingPage({ lang, onOpenApp }) {
           </button>
         </div>
 
-        {/* Illustrative Marshal Card marked SAMPLE DATA */}
-        <div className="bg-white border-2 border-slate-200 rounded-2xl p-5 shadow-sm space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-extrabold text-slate-900">
-              Modi Number 1 • Sitabuldi (OSM #28462031)
-            </span>
-            <span className="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-              SAMPLE DATA
-            </span>
+        <div className="space-y-3">
+          <div className="rounded-2xl overflow-hidden border border-slate-200 shadow-sm bg-white">
+            <img
+              src="/images/marshal-shopkeeper.jpg"
+              alt="Local Nagpur shopkeeper acting as a GaliPark Marshal outside a clean side-lane storefront"
+              className="w-full h-52 object-cover"
+            />
           </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-700">
-                <Bike className="w-4 h-4 text-orange-600" aria-hidden="true" /> 2W Free
+
+          <div className="bg-white border-2 border-slate-200 rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-extrabold text-slate-900">
+                Modi Number 1 • Sitabuldi (OSM #28462031)
               </span>
-              <span className="text-xl font-black text-slate-900">14</span>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-700">
-                <Car className="w-4 h-4 text-orange-600" aria-hidden="true" /> 4W Free
+              <span className="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                SAMPLE DATA
               </span>
-              <span className="text-xl font-black text-slate-900">2</span>
             </div>
-          </div>
-          <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
-            <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
-              <ShieldCheck className="w-4 h-4" aria-hidden="true" /> GaliPark Verified
-            </span>
-            <span>{c.marshalSampleNote}</span>
+            <div className="grid grid-cols-2 gap-3">
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                  <Bike className="w-4 h-4 text-orange-600" aria-hidden="true" /> 2W Free
+                </span>
+                <span className="text-xl font-black text-slate-900">14</span>
+              </div>
+              <div className="bg-slate-50 border border-slate-200 rounded-xl p-2.5 flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-700">
+                  <Car className="w-4 h-4 text-orange-600" aria-hidden="true" /> 4W Free
+                </span>
+                <span className="text-xl font-black text-slate-900">2</span>
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs text-slate-600">
+              <span className="inline-flex items-center gap-1 text-emerald-700 font-bold">
+                <ShieldCheck className="w-4 h-4" aria-hidden="true" /> GaliPark Verified
+              </span>
+              <span>{c.marshalSampleNote}</span>
+            </div>
           </div>
         </div>
       </section>
