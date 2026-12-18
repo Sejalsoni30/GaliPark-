@@ -17,10 +17,14 @@ import {
   ArrowRight,
   Bike,
   Car,
+  Pause,
+  Play,
 } from 'lucide-react';
 import { LANDING_COPY } from '../i18n/landingTranslations';
+import HeroParkingBg from './HeroParkingBg';
 
 export default function LandingPage({ lang, onOpenApp }) {
+  const [bgPaused, setBgPaused] = React.useState(false);
   const c = LANDING_COPY[lang];
 
   return (
@@ -28,9 +32,25 @@ export default function LandingPage({ lang, onOpenApp }) {
       {/* 1. HERO SECTION */}
       <section
         aria-label="Hero"
-        className="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-10 shadow-lg border border-slate-800"
+        className="relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-10 shadow-xl border border-slate-800"
       >
-        <div className="max-w-3xl space-y-5">
+        <HeroParkingBg paused={bgPaused} />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-900/75 to-slate-900/45 pointer-events-none"
+        />
+
+        <button
+          type="button"
+          onClick={() => setBgPaused((p) => !p)}
+          aria-label={bgPaused ? 'Play background animation' : 'Pause background animation'}
+          className="relative z-10 float-right inline-flex items-center gap-1 bg-white/10 hover:bg-white/20 border border-white/15 text-slate-200 text-[11px] font-semibold px-2.5 py-1 rounded-full backdrop-blur-xs cursor-pointer"
+        >
+          {bgPaused ? <Play className="w-3 h-3" aria-hidden="true" /> : <Pause className="w-3 h-3" aria-hidden="true" />}
+          {bgPaused ? 'Play' : 'Live Motion'}
+        </button>
+
+        <div className="relative z-10 max-w-3xl space-y-5">
           <span className="inline-flex items-center gap-2 bg-orange-600/20 border border-orange-500/40 text-orange-300 text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-full">
             <MapPin className="w-4 h-4 text-orange-400" aria-hidden="true" />
             {c.heroBadge}
