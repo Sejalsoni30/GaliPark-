@@ -59,7 +59,8 @@ export const LANDING_COPY = {
     ],
     marshalTitle: 'GaliPark Marshal: Powered by Local Shopkeepers',
     marshalDesc:
-      'Shopkeepers and lane volunteers keep their storefronts clear of double-parking by confirming free spots in 10 seconds via WhatsApp, SMS, or 1-tap web.',
+      'Shopkeepers and lane volunteers keep their storefronts clear of double-parking by confirming free spots in 10 seconds via WhatsApp, SMS, or 1-tap web. Rewards: official GaliPark Lane Partner badge and weatherproof shop-front sticker.',
+    marshalRewards: ['Lane Partner Badge', 'Shop-Front Sticker'],
     marshalSampleNote: 'SAMPLE DATA — Illustrative Marshal Check-in Card',
     nmcTitle: 'For NMC & Nagpur Traffic Police',
     nmcDesc:
@@ -162,7 +163,8 @@ export const LANDING_COPY = {
     ],
     marshalTitle: 'GaliPark मार्शल: स्थानीय दुकानदारों का सहयोग',
     marshalDesc:
-      'दुकानदार और गली स्वयंसेवक 10 सेकंड में खाली जगह अपडेट करके अपनी दुकान के सामने की भीड़ कम करते हैं।',
+      'दुकानदार और गली स्वयंसेवक 10 सेकंड में खाली जगह अपडेट करके अपनी दुकान के सामने की भीड़ कम करते हैं। सम्मान: आधिकारिक GaliPark लेन पार्टनर बैज और दुकान-फ्रंट स्टिकर।',
+    marshalRewards: ['लेन पार्टनर बैज', 'दुकान-फ्रंट स्टिकर'],
     marshalSampleNote: 'SAMPLE DATA — डेमो मार्शल अपडेट कार्ड',
     nmcTitle: 'NMC और नागपुर ट्रैफिक पुलिस के लिए',
     nmcDesc:
@@ -265,7 +267,8 @@ export const LANDING_COPY = {
     ],
     marshalTitle: 'GaliPark मार्शल: स्थानिक दुकानदारांची साथ',
     marshalDesc:
-      'दुकानदार व स्वयंसेवक 10 सेकंदांत मोकळी जागा अपडेट करून दुकानासमोरील अनावश्यक गर्दी टाळतात.',
+      'दुकानदार व स्वयंसेवक 10 सेकंदांत मोकळी जागा अपडेट करून दुकानासमोरील अनावश्यक गर्दी टाळतात। सन्मान: अधिकृत GaliPark लेन पार्टनर बॅज आणि दुकान-फ्रंट स्टिकर।',
+    marshalRewards: ['लेन पार्टनर बॅज', 'दुकान-फ्रंट स्टिकर'],
     marshalSampleNote: 'SAMPLE DATA — नमुना मार्शल अपडेट कार्ड',
     nmcTitle: 'NMC आणि नागपूर वाहतूक पोलिसांसाठी',
     nmcDesc:

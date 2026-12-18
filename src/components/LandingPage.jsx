@@ -185,6 +185,17 @@ export default function LandingPage({ lang, onOpenApp }) {
             {c.marshalTitle}
           </h2>
           <p className="text-base text-slate-700 leading-relaxed">{c.marshalDesc}</p>
+          <div className="flex flex-wrap gap-2">
+            {c.marshalRewards.map((r) => (
+              <span
+                key={r}
+                className="inline-flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold px-3 py-1.5 rounded-lg"
+              >
+                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+                {r}
+              </span>
+            ))}
+          </div>
           <button
             onClick={() => onOpenApp('marshal')}
             className="inline-flex items-center gap-2 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold px-5 py-3 rounded-xl transition cursor-pointer"
