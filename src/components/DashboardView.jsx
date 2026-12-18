@@ -11,8 +11,7 @@ import {
   Sliders,
   FileDown,
 } from 'lucide-react';
-import { VIOLATION_HOTSPOTS, HOURLY_KERB_MULTIPLIER } from '../data/lanesData';
-import { getLaneStatus } from './MapView';
+import { VIOLATION_HOTSPOTS, HOURLY_KERB_MULTIPLIER, getLaneStatus } from '../data/lanesData';
 
 export default function DashboardView({ lanes, t, onToggleVerify }) {
   const heatMapRef = useRef(null);

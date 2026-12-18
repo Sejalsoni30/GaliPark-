@@ -1,6 +1,15 @@
 // Real OpenStreetMap (OSM) way geometries & IDs fetched from api.openstreetmap.org
 // Availability, capacity, predictions, and hotspot metrics are SAMPLE DATA for pilot demonstration.
 
+export function getLaneStatus(lane) {
+  if (!lane.verified) return 'unverified';
+  const totalFree = lane.free2W + lane.free4W;
+  const totalCap = lane.cap2W + lane.cap4W;
+  if (totalFree <= 0 || lane.condition === 'blocked') return 'full';
+  if (totalFree / totalCap <= 0.25) return 'limited';
+  return 'open';
+}
+
 export const HUB_CENTERS = {
   sitabuldi: { lat: 21.1432, lng: 79.0838 },
   dharampeth: { lat: 21.1404, lng: 79.0630 },

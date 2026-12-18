@@ -17,7 +17,7 @@ import {
   Accessibility,
   CalendarClock,
 } from 'lucide-react';
-import { HUB_CENTERS, MAIN_ROAD_CONGESTION } from '../data/lanesData';
+import { HUB_CENTERS, MAIN_ROAD_CONGESTION, getLaneStatus } from '../data/lanesData';
 
 const STATUS_COLORS = {
   open: '#16a34a',
@@ -35,15 +35,6 @@ function haversineMeters(lat1, lon1, lat2, lon2) {
     Math.sin(dLat / 2) ** 2 +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
   return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-}
-
-export function getLaneStatus(lane) {
-  if (!lane.verified) return 'unverified';
-  const totalFree = lane.free2W + lane.free4W;
-  const totalCap = lane.cap2W + lane.cap4W;
-  if (totalFree <= 0 || lane.condition === 'blocked') return 'full';
-  if (totalFree / totalCap <= 0.25) return 'limited';
-  return 'open';
 }
 
 export default function MapView({
