@@ -7,6 +7,8 @@ import {
   QrCode,
   ShieldCheck,
   Globe,
+  BookOpen,
+  Navigation,
 } from 'lucide-react';
 import { TRANSLATIONS } from './i18n/translations';
 import { INITIAL_LANES } from './data/lanesData';
@@ -15,6 +17,7 @@ import MarshalView from './components/MarshalView';
 import DashboardView from './components/DashboardView';
 import WhatsAppMockup from './components/WhatsAppMockup';
 import QRStickerView from './components/QRStickerView';
+import BlueprintView from './components/BlueprintView';
 
 export default function App() {
   const [lang, setLang] = useState('en');
@@ -103,17 +106,35 @@ export default function App() {
     { id: 'dashboard', label: t.nav.dashboard, icon: BarChart3 },
     { id: 'whatsapp', label: t.nav.whatsapp, icon: MessageCircle },
     { id: 'qr', label: t.nav.qr, icon: QrCode },
+    { id: 'blueprint', label: t.nav.blueprint, icon: BookOpen },
   ];
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50">
       {/* Top Brand Header */}
-      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 print:hidden">
+      <header className="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs print:hidden">
         <div className="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-orange-600 text-white font-black flex items-center justify-center text-lg shadow-sm">
-              G
-            </div>
+          <div className="flex items-center gap-3">
+            {/* Custom GaliPark SVG Logo */}
+            <svg viewBox="0 0 40 40" className="w-10 h-10 shrink-0" aria-label="GaliPark Logo">
+              <rect width="40" height="40" rx="11" fill="#EA580C" />
+              <path
+                d="M20 7C14.48 7 10 11.48 10 17c0 7.2 10 16 10 16s10-8.8 10-16c0-5.52-4.48-10-10-10z"
+                fill="#FFFFFF"
+                fillOpacity="0.18"
+              />
+              <text
+                x="20"
+                y="24"
+                textAnchor="middle"
+                fill="#FFFFFF"
+                fontSize="16"
+                fontWeight="900"
+                fontFamily="Inter, sans-serif"
+              >
+                GP
+              </text>
+            </svg>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-base sm:text-lg font-extrabold text-slate-900 tracking-tight leading-none">
@@ -121,7 +142,7 @@ export default function App() {
                 </h1>
                 <span className="hidden sm:inline-flex items-center gap-1 bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-full text-[10px] font-bold">
                   <ShieldCheck className="w-3 h-3" />
-                  Nagpur Pilot
+                  NMC &amp; Traffic Police Pilot
                 </span>
               </div>
               <p className="text-[11px] text-slate-600 font-medium mt-0.5">
@@ -184,6 +205,40 @@ export default function App() {
         {t.sampleBanner}
       </div>
 
+      {/* Quick Role Switcher Strip */}
+      <div className="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-3 print:hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          {[
+            { id: 'map', title: 'Driver / Rider', sub: 'Find verified gali spots', icon: Navigation },
+            { id: 'marshal', title: 'Shopkeeper (Marshal)', sub: '10-sec availability update', icon: Store },
+            { id: 'dashboard', title: 'NMC & Traffic Police', sub: 'Hotspots & legality gate', icon: BarChart3 },
+            { id: 'blueprint', title: 'Pilot Blueprint', sub: 'Trust formula, survey & pitch', icon: BookOpen },
+          ].map((role) => {
+            const Icon = role.icon;
+            const active = tab === role.id;
+            return (
+              <button
+                key={role.id}
+                onClick={() => setTab(role.id)}
+                className={`text-left p-2.5 rounded-xl border transition flex items-center gap-2.5 cursor-pointer ${
+                  active
+                    ? 'bg-orange-600 text-white border-orange-600 shadow-sm'
+                    : 'bg-white text-slate-800 border-slate-200 hover:border-orange-300'
+                }`}
+              >
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-orange-600'}`} />
+                <div className="min-w-0">
+                  <div className="text-xs font-bold truncate">{role.title}</div>
+                  <div className={`text-[10px] truncate ${active ? 'text-orange-100' : 'text-slate-500'}`}>
+                    {role.sub}
+                  </div>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4">
         {tab === 'map' && (
@@ -212,7 +267,21 @@ export default function App() {
         )}
         {tab === 'whatsapp' && <WhatsAppMockup lanes={lanes} />}
         {tab === 'qr' && <QRStickerView lanes={lanes} />}
+        {tab === 'blueprint' && <BlueprintView />}
       </main>
+
+      {/* Civic-Tech Footer */}
+      <footer className="bg-white border-t border-slate-200 mt-6 py-4 px-3 sm:px-6 text-xs text-slate-500 print:hidden">
+        <div className="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong className="text-slate-800">GaliPark Nagpur</strong> —{' '}
+            <em>&ldquo;Main road nahi, gali mein park karo.&rdquo;</em> • Zero-hardware Phase 1 civic pilot.
+          </div>
+          <div className="text-[11px]">
+            Map data &copy; OpenStreetMap contributors • Privacy: India DPDP Act 2023 aligned (hashed IDs, no tracking).
+          </div>
+        </div>
+      </footer>
     </div>
   );
 }
