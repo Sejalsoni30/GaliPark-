@@ -21,6 +21,28 @@ export default function MarshalView({ lanes, t, onMarshalUpdate }) {
     setSavedMsg(false);
   };
 
+  const adjust2W = (delta) => {
+    const max = selected?.cap2W || 40;
+    setFree2W((prev) => Math.max(0, Math.min(max, Number(prev) + delta)));
+    setSavedMsg(false);
+  };
+
+  const applyPreset = (preset) => {
+    const max2 = selected?.cap2W || 30;
+    const max4 = selected?.cap4W || 6;
+    if (preset === 'open') {
+      setFree2W(Math.round(max2 * 0.6));
+      setFree4W(Math.round(max4 * 0.5));
+    } else if (preset === 'few') {
+      setFree2W(Math.max(2, Math.round(max2 * 0.15)));
+      setFree4W(0);
+    } else {
+      setFree2W(0);
+      setFree4W(0);
+    }
+    setSavedMsg(false);
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     onMarshalUpdate(laneId, {
@@ -51,7 +73,7 @@ export default function MarshalView({ lanes, t, onMarshalUpdate }) {
           <select
             value={laneId}
             onChange={(e) => handleLaneChange(e.target.value)}
-            className="w-full rounded-xl border border-slate-300 px-3 py-2.5 text-sm font-medium bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full rounded-xl border border-slate-300 px-3 py-3 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-orange-500"
           >
             {lanes.map((l) => (
               <option key={l.id} value={l.id}>
@@ -61,42 +83,68 @@ export default function MarshalView({ lanes, t, onMarshalUpdate }) {
           </select>
         </div>
 
-        <div className="grid grid-cols-2 gap-3">
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
-              <Bike className="w-4 h-4 text-orange-600" />
-              {t.labels.spotsFree2W}
-            </label>
-            <input
-              type="number"
-              min="0"
-              max={selected?.cap2W || 40}
-              value={free2W}
-              onChange={(e) => setFree2W(e.target.value)}
-              className="w-full text-2xl font-extrabold text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-2 text-center"
-            />
-            <div className="text-[11px] text-slate-500 text-center mt-1">
-              Max capacity: {selected?.cap2W}
-            </div>
-          </div>
+        {/* Large 1-Tap Presets */}
+        <div className="grid grid-cols-3 gap-2">
+          <button
+            type="button"
+            onClick={() => applyPreset('open')}
+            className="py-3 px-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border-2 border-emerald-300 text-emerald-900 text-xs font-extrabold cursor-pointer"
+          >
+            🟢 Plenty Open
+          </button>
+          <button
+            type="button"
+            onClick={() => applyPreset('few')}
+            className="py-3 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border-2 border-amber-300 text-amber-900 text-xs font-extrabold cursor-pointer"
+          >
+            🟡 Few Left
+          </button>
+          <button
+            type="button"
+            onClick={() => applyPreset('full')}
+            className="py-3 px-2 rounded-xl bg-red-50 hover:bg-red-100 border-2 border-red-300 text-red-900 text-xs font-extrabold cursor-pointer"
+          >
+            🔴 Full
+          </button>
+        </div>
 
-          <div className="bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700 mb-2">
-              <Car className="w-4 h-4 text-orange-600" />
-              {t.labels.spotsFree4W}
+        {/* 2-Wheeler First Large Tap Controls */}
+        <div className="bg-orange-50/50 p-4 rounded-xl border-2 border-orange-200 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <label className="flex items-center gap-1.5 text-xs font-extrabold text-slate-800">
+              <Bike className="w-4 h-4 text-orange-600" />
+              {t.labels.spotsFree2W} (Max {selected?.cap2W})
             </label>
-            <input
-              type="number"
-              min="0"
-              max={selected?.cap4W || 15}
-              value={free4W}
-              onChange={(e) => setFree4W(e.target.value)}
-              className="w-full text-2xl font-extrabold text-slate-900 bg-white border border-slate-300 rounded-lg px-3 py-2 text-center"
-            />
-            <div className="text-[11px] text-slate-500 text-center mt-1">
-              Max capacity: {selected?.cap4W}
-            </div>
+            <span className="text-2xl font-black text-slate-900">{free2W}</span>
           </div>
+          <div className="grid grid-cols-4 gap-2">
+            {[-5, -1, 1, 5].map((delta) => (
+              <button
+                type="button"
+                key={delta}
+                onClick={() => adjust2W(delta)}
+                className="py-3 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-sm font-black text-slate-900 shadow-xs cursor-pointer"
+              >
+                {delta > 0 ? `+${delta}` : delta}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 4-Wheeler Compact Input */}
+        <div className="bg-slate-50 p-3 rounded-xl border border-slate-200 flex items-center justify-between">
+          <label className="flex items-center gap-1.5 text-xs font-bold text-slate-700">
+            <Car className="w-4 h-4 text-slate-600" />
+            {t.labels.spotsFree4W} (Max {selected?.cap4W})
+          </label>
+          <input
+            type="number"
+            min="0"
+            max={selected?.cap4W || 15}
+            value={free4W}
+            onChange={(e) => setFree4W(e.target.value)}
+            className="w-20 text-lg font-extrabold text-slate-900 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-center"
+          />
         </div>
 
         <div>
@@ -109,7 +157,7 @@ export default function MarshalView({ lanes, t, onMarshalUpdate }) {
                 type="button"
                 key={key}
                 onClick={() => setCondition(key)}
-                className={`px-3 py-2 rounded-lg text-xs font-semibold border text-left transition cursor-pointer ${
+                className={`px-3 py-2.5 rounded-lg text-xs font-semibold border text-left transition cursor-pointer ${
                   condition === key
                     ? 'bg-orange-600 text-white border-orange-600'
                     : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'
@@ -123,9 +171,9 @@ export default function MarshalView({ lanes, t, onMarshalUpdate }) {
 
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-xl shadow-sm transition cursor-pointer"
+          className="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-base font-extrabold py-3.5 px-4 rounded-xl shadow-sm transition cursor-pointer"
         >
-          <ShieldCheck className="w-4 h-4" />
+          <ShieldCheck className="w-5 h-5" />
           {t.labels.submitUpdate}
         </button>
 

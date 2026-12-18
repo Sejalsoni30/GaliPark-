@@ -1,11 +1,50 @@
 // Real OpenStreetMap (OSM) way geometries & IDs fetched from api.openstreetmap.org
-// Availability, capacity, and hotspot metrics are SAMPLE DATA for pilot demonstration.
+// Availability, capacity, predictions, and hotspot metrics are SAMPLE DATA for pilot demonstration.
 
 export const HUB_CENTERS = {
   sitabuldi: { lat: 21.1432, lng: 79.0838 },
   dharampeth: { lat: 21.1404, lng: 79.0630 },
   sadar: { lat: 21.1602, lng: 79.0772 },
 };
+
+export const MAIN_ROAD_CONGESTION = [
+  {
+    id: 'mr-sit',
+    hub: 'sitabuldi',
+    name: 'Sitabuldi Main Road (Kerb Congestion — SAMPLE DATA)',
+    level: 'high',
+    coords: [
+      [21.1458218, 79.0876936],
+      [21.1462583, 79.0861634],
+      [21.1466548, 79.0848303],
+      [21.1468230, 79.0841802],
+    ],
+  },
+  {
+    id: 'mr-dha',
+    hub: 'dharampeth',
+    name: 'Dharampeth Main Corridor (Kerb Congestion — SAMPLE DATA)',
+    level: 'medium',
+    coords: [
+      [21.1406766, 79.0662410],
+      [21.1406650, 79.0653471],
+      [21.1406216, 79.0629396],
+      [21.1406210, 79.0629018],
+    ],
+  },
+  {
+    id: 'mr-sad',
+    hub: 'sadar',
+    name: 'Mount Road, Sadar (Kerb Congestion — SAMPLE DATA)',
+    level: 'high',
+    coords: [
+      [21.1580503, 79.0824548],
+      [21.1581026, 79.0823157],
+      [21.1585564, 79.0811082],
+      [21.1590514, 79.0796484],
+    ],
+  },
+];
 
 export const INITIAL_LANES = [
   // SITABULDI
@@ -25,11 +64,13 @@ export const INITIAL_LANES = [
     cap4W: 6,
     free2W: 14,
     free4W: 2,
+    reservedSpots: 2,
     minutesAgo: 4,
     trustScore: 92,
     source: 'GaliPark Marshal (Kirana Store)',
     verified: true,
     condition: 'clear',
+    prediction: 'Usually fills by 6:30 PM on weekends (SAMPLE DATA)',
     legalityNote: 'Public municipal lane; NMC & Traffic Police white-line sign-off (SAMPLE).',
   },
   {
@@ -48,11 +89,13 @@ export const INITIAL_LANES = [
     cap4W: 4,
     free2W: 4,
     free4W: 0,
+    reservedSpots: 1,
     minutesAgo: 7,
     trustScore: 86,
     source: 'GaliPark Marshal + 2 Riders',
     verified: true,
     condition: 'clear',
+    prediction: 'Usually full by 6:00 PM on market days (SAMPLE DATA)',
     legalityNote: 'Public municipal lane; 2-wheeler priority zone (SAMPLE).',
   },
   {
@@ -70,11 +113,13 @@ export const INITIAL_LANES = [
     cap4W: 8,
     free2W: 0,
     free4W: 0,
+    reservedSpots: 2,
     minutesAgo: 2,
     trustScore: 95,
     source: 'GaliPark Marshal (Textile Shop)',
     verified: true,
     condition: 'hawker',
+    prediction: 'High hawker spillover 5:30–9:00 PM (SAMPLE DATA)',
     legalityNote: 'Currently full; peak-hour hawker spillover reported (SAMPLE).',
   },
   {
@@ -93,12 +138,14 @@ export const INITIAL_LANES = [
     cap4W: 0,
     free2W: 11,
     free4W: 0,
+    reservedSpots: 0,
     minutesAgo: 18,
     trustScore: 61,
     source: 'Crowd Report (1 Rider)',
     verified: false,
     condition: 'clear',
-    legalityNote: 'Pending NMC & Traffic Police ownership/signage verification.',
+    prediction: 'Evening demand moderate (SAMPLE DATA)',
+    legalityNote: 'Pending NMC & Traffic Police ownership/resident consent.',
   },
 
   // DHARAMPETH
@@ -117,11 +164,13 @@ export const INITIAL_LANES = [
     cap4W: 10,
     free2W: 16,
     free4W: 5,
+    reservedSpots: 2,
     minutesAgo: 5,
     trustScore: 90,
     source: 'GaliPark Marshal (Pharmacy)',
     verified: true,
     condition: 'clear',
+    prediction: 'Usually open until 7:00 PM weekdays (SAMPLE DATA)',
     legalityNote: 'Public residential-commercial connector; NMC verified (SAMPLE).',
   },
   {
@@ -140,11 +189,13 @@ export const INITIAL_LANES = [
     cap4W: 6,
     free2W: 5,
     free4W: 1,
+    reservedSpots: 1,
     minutesAgo: 9,
     trustScore: 81,
     source: 'GaliPark Marshal (Cafe)',
     verified: true,
     condition: 'clear',
+    prediction: 'Fills quickly 7:00–9:30 PM (SAMPLE DATA)',
     legalityNote: 'One-side 2W/4W parking permitted 09:00–22:00 (SAMPLE).',
   },
   {
@@ -162,12 +213,14 @@ export const INITIAL_LANES = [
     cap4W: 4,
     free2W: 9,
     free4W: 2,
+    reservedSpots: 0,
     minutesAgo: 22,
     trustScore: 54,
     source: 'Crowd Report',
     verified: false,
     condition: 'clear',
-    legalityNote: 'Pending NMC survey (mixed society/public frontage).',
+    prediction: 'Low afternoon occupancy (SAMPLE DATA)',
+    legalityNote: 'Pending NMC survey & society resident consent.',
   },
 
   // SADAR
@@ -187,11 +240,13 @@ export const INITIAL_LANES = [
     cap4W: 12,
     free2W: 19,
     free4W: 4,
+    reservedSpots: 3,
     minutesAgo: 3,
     trustScore: 94,
     source: 'GaliPark Marshal (Bookshop)',
     verified: true,
     condition: 'clear',
+    prediction: 'Usually full by 7:30 PM on Saturdays (SAMPLE DATA)',
     legalityNote: 'Designated NMC parking bay; white-line marked (SAMPLE).',
   },
   {
@@ -210,11 +265,13 @@ export const INITIAL_LANES = [
     cap4W: 8,
     free2W: 3,
     free4W: 1,
+    reservedSpots: 1,
     minutesAgo: 11,
     trustScore: 78,
     source: '3 Crowd Reports',
     verified: true,
     condition: 'clear',
+    prediction: 'Heavy evening eatery rush 6:30–10:00 PM (SAMPLE DATA)',
     legalityNote: 'NMC verified; heavy evening restaurant rush (SAMPLE).',
   },
   {
@@ -233,11 +290,13 @@ export const INITIAL_LANES = [
     cap4W: 2,
     free2W: 10,
     free4W: 1,
+    reservedSpots: 0,
     minutesAgo: 25,
     trustScore: 50,
     source: 'Baseline Estimate',
     verified: false,
     condition: 'clear',
+    prediction: 'Under-utilised all day (SAMPLE DATA)',
     legalityNote: 'Pending NMC & Traffic Police verification.',
   },
 ];
@@ -274,3 +333,18 @@ export const VIOLATION_HOTSPOTS = [
     action: 'Evening Marshal push to Red Cross Rd',
   },
 ];
+
+export const HOURLY_KERB_MULTIPLIER = {
+  10: 0.45,
+  11: 0.6,
+  12: 0.72,
+  13: 0.68,
+  14: 0.52,
+  15: 0.48,
+  16: 0.62,
+  17: 0.85,
+  18: 1.0,
+  19: 1.12,
+  20: 0.95,
+  21: 0.7,
+};

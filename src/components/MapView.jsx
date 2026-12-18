@@ -11,14 +11,19 @@ import {
   Car,
   ThumbsUp,
   LogOut,
+  Mic,
+  WifiOff,
+  Sparkles,
+  Accessibility,
+  CalendarClock,
 } from 'lucide-react';
-import { HUB_CENTERS } from '../data/lanesData';
+import { HUB_CENTERS, MAIN_ROAD_CONGESTION } from '../data/lanesData';
 
 const STATUS_COLORS = {
-  open: '#16a34a',      // green-600
-  limited: '#d97706',   // amber-600
-  full: '#dc2626',      // red-600
-  unverified: '#64748b' // slate-500
+  open: '#16a34a',
+  limited: '#d97706',
+  full: '#dc2626',
+  unverified: '#64748b',
 };
 
 function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -56,6 +61,19 @@ export default function MapView({
   const [selectedLaneId, setSelectedLaneId] = useState(lanes[0]?.id || null);
   const [userPos, setUserPos] = useState(HUB_CENTERS.sitabuldi);
   const [locating, setLocating] = useState(false);
+  const [bestPick, setBestPick] = useState(null);
+  const [festivalMode, setFestivalMode] = useState(false);
+  const [lowDataMode, setLowDataMode] = useState(false);
+  const [voiceMsg, setVoiceMsg] = useState('');
+
+  // Cache last known lane state in localStorage for offline / low-data mode
+  useEffect(() => {
+    try {
+      localStorage.setItem('galipark_cached_lanes', JSON.stringify(lanes));
+    } catch {
+      // ignore storage quota errors
+    }
+  }, [lanes]);
 
   const visibleLanes = lanes.filter(
     (l) => selectedHub === 'all' || l.hub === selectedHub
@@ -65,6 +83,13 @@ export default function MapView({
     lanes.find((l) => l.id === selectedLaneId) || visibleLanes[0] || lanes[0];
 
   useEffect(() => {
+    if (lowDataMode) {
+      if (mapInstanceRef.current) {
+        mapInstanceRef.current.remove();
+        mapInstanceRef.current = null;
+      }
+      return;
+    }
     if (!mapContainerRef.current || mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
@@ -85,7 +110,7 @@ export default function MapView({
       map.remove();
       mapInstanceRef.current = null;
     };
-  }, []);
+  }, [lowDataMode]);
 
   useEffect(() => {
     const map = mapInstanceRef.current;
@@ -102,15 +127,29 @@ export default function MapView({
 
   useEffect(() => {
     const group = layerGroupRef.current;
-    if (!group) return;
+    if (!group || lowDataMode) return;
     group.clearLayers();
+
+    // Main-road kerb congestion overlays (SAMPLE DATA)
+    MAIN_ROAD_CONGESTION.filter(
+      (mr) => selectedHub === 'all' || mr.hub === selectedHub
+    ).forEach((mr) => {
+      L.polyline(mr.coords, {
+        color: mr.level === 'high' ? '#dc2626' : '#f97316',
+        weight: 7,
+        opacity: 0.55,
+        dashArray: '10, 8',
+      })
+        .bindTooltip(mr.name, { sticky: true })
+        .addTo(group);
+    });
 
     // User reference marker
     L.circleMarker([userPos.lat, userPos.lng], {
       radius: 7,
       color: '#ea580c',
       fillColor: '#f97316',
-      fillOpacity: 0.9,
+      fillOpacity: 0.95,
       weight: 2,
     })
       .bindTooltip('You / Search Point', { direction: 'top' })
@@ -141,27 +180,32 @@ export default function MapView({
       poly.on('click', handleClick);
       marker.on('click', handleClick);
     });
-  }, [visibleLanes, selectedLane, userPos]);
+  }, [visibleLanes, selectedLane, userPos, lowDataMode, selectedHub]);
 
+  // Smart ranking: Verified + Freshness + Availability + Walking distance
   const handleFindNearMe = () => {
     setLocating(true);
-    const pickNearest = (lat, lng) => {
+    const rankAndPick = (lat, lng) => {
       setUserPos({ lat, lng });
-      const candidates = visibleLanes.filter((l) => getLaneStatus(l) !== 'full' && l.verified);
-      const pool = candidates.length > 0 ? candidates : visibleLanes;
-      let best = pool[0];
-      let bestDist = Infinity;
-      pool.forEach((l) => {
-        const mid = l.coords[Math.floor(l.coords.length / 2)];
-        const d = haversineMeters(lat, lng, mid[0], mid[1]);
-        if (d < bestDist) {
-          bestDist = d;
-          best = l;
-        }
-      });
-      if (best) {
-        setSelectedLaneId(best.id);
-        const mid = best.coords[Math.floor(best.coords.length / 2)];
+      const scored = visibleLanes
+        .map((l) => {
+          const mid = l.coords[Math.floor(l.coords.length / 2)];
+          const dist = haversineMeters(lat, lng, mid[0], mid[1]);
+          const freeEff = festivalMode ? Math.floor(l.free2W * 0.6) : l.free2W;
+          const score =
+            (l.verified ? 50 : 0) +
+            (freeEff > 0 ? 30 : -100) +
+            l.trustScore * 0.3 -
+            dist * 0.05;
+          return { lane: l, dist, score };
+        })
+        .sort((a, b) => b.score - a.score);
+
+      const top = scored[0];
+      if (top) {
+        setSelectedLaneId(top.lane.id);
+        setBestPick({ name: top.lane.name, dist: top.dist, free2W: top.lane.free2W });
+        const mid = top.lane.coords[Math.floor(top.lane.coords.length / 2)];
         mapInstanceRef.current?.flyTo(mid, 17, { duration: 0.6 });
       }
       setLocating(false);
@@ -171,25 +215,48 @@ export default function MapView({
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const { latitude, longitude } = pos.coords;
-          // If user is outside Nagpur (>15km away), snap to selected hub center for demo usability
           const dNagpur = haversineMeters(latitude, longitude, 21.1458, 79.0882);
           if (dNagpur > 15000) {
             const hub = HUB_CENTERS[selectedHub === 'all' ? 'sitabuldi' : selectedHub];
-            pickNearest(hub.lat, hub.lng);
+            rankAndPick(hub.lat, hub.lng);
           } else {
-            pickNearest(latitude, longitude);
+            rankAndPick(latitude, longitude);
           }
         },
         () => {
           const hub = HUB_CENTERS[selectedHub === 'all' ? 'sitabuldi' : selectedHub];
-          pickNearest(hub.lat, hub.lng);
+          rankAndPick(hub.lat, hub.lng);
         },
         { timeout: 3000 }
       );
     } else {
       const hub = HUB_CENTERS[selectedHub === 'all' ? 'sitabuldi' : selectedHub];
-      pickNearest(hub.lat, hub.lng);
+      rankAndPick(hub.lat, hub.lng);
     }
+  };
+
+  // Voice search in Hindi / Marathi / English with graceful fallback
+  const handleVoiceSearch = () => {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRec) {
+      setVoiceMsg('Voice search unavailable on this browser — tap a hub button instead.');
+      return;
+    }
+    const rec = new SpeechRec();
+    rec.lang = 'hi-IN';
+    rec.interimResults = false;
+    setVoiceMsg('Listening... say "Sitabuldi", "Dharampeth", or "Sadar"');
+    rec.onresult = (event) => {
+      const text = event.results[0][0].transcript.toLowerCase();
+      setVoiceMsg(`Heard: "${text}"`);
+      if (text.includes('sitabuldi') || text.includes('सीताबर्डी')) setSelectedHub('sitabuldi');
+      else if (text.includes('dharampeth') || text.includes('धरमपेठ')) setSelectedHub('dharampeth');
+      else if (text.includes('sadar') || text.includes('सदर')) setSelectedHub('sadar');
+    };
+    rec.onerror = () => {
+      setVoiceMsg('Could not capture voice — tap a hub button above.');
+    };
+    rec.start();
   };
 
   const selectedMid = selectedLane
@@ -198,41 +265,114 @@ export default function MapView({
   const walkMeters = haversineMeters(userPos.lat, userPos.lng, selectedMid[0], selectedMid[1]);
   const walkMins = Math.max(1, Math.round(walkMeters / 75));
   const selectedStatus = selectedLane ? getLaneStatus(selectedLane) : 'open';
+  const effective2W = selectedLane
+    ? festivalMode
+      ? Math.max(0, Math.floor(selectedLane.free2W * 0.6))
+      : selectedLane.free2W
+    : 0;
 
   return (
     <div className="space-y-3">
-      {/* Top Controls: Hub Filter + Find Near Me */}
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-3 rounded-xl border border-slate-200 shadow-sm">
-        <div className="flex flex-wrap gap-1.5">
-          {['all', 'sitabuldi', 'dharampeth', 'sadar'].map((hub) => (
+      {/* Top Controls */}
+      <div className="bg-white p-3 rounded-xl border border-slate-200 shadow-sm space-y-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap gap-1.5">
+            {['all', 'sitabuldi', 'dharampeth', 'sadar'].map((hub) => (
+              <button
+                key={hub}
+                onClick={() => setSelectedHub(hub)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer ${
+                  selectedHub === hub
+                    ? 'bg-orange-600 text-white shadow-sm'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                }`}
+              >
+                {t.hubs[hub]}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
             <button
-              key={hub}
-              onClick={() => setSelectedHub(hub)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                selectedHub === hub
-                  ? 'bg-orange-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-              }`}
+              onClick={handleVoiceSearch}
+              className="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold px-3 py-2 rounded-lg cursor-pointer"
+              title="Voice Search (HI/MR/EN)"
             >
-              {t.hubs[hub]}
+              <Mic className="w-3.5 h-3.5 text-orange-600" />
+              Voice
             </button>
-          ))}
+
+            <button
+              onClick={handleFindNearMe}
+              disabled={locating}
+              className="inline-flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-extrabold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer"
+            >
+              <Navigation className="w-3.5 h-3.5" />
+              {locating ? '...' : t.actions.findNearMe}
+            </button>
+          </div>
         </div>
 
-        <button
-          onClick={handleFindNearMe}
-          disabled={locating}
-          className="inline-flex items-center gap-1.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold px-3.5 py-2 rounded-lg shadow-sm transition cursor-pointer"
-        >
-          <Navigation className="w-3.5 h-3.5" />
-          {locating ? '...' : t.actions.findNearMe}
-        </button>
+        {/* Mode Toggles: Festival/Market Day + Offline/Low-Data */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs">
+          <div className="flex flex-wrap items-center gap-3">
+            <label className="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={festivalMode}
+                onChange={(e) => setFestivalMode(e.target.checked)}
+                className="accent-orange-600"
+              />
+              <Sparkles className="w-3.5 h-3.5 text-orange-600" />
+              Festival / Market-Day Surge Mode
+            </label>
+
+            <label className="inline-flex items-center gap-1.5 font-semibold text-slate-700 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={lowDataMode}
+                onChange={(e) => setLowDataMode(e.target.checked)}
+                className="accent-slate-800"
+              />
+              <WifiOff className="w-3.5 h-3.5 text-slate-600" />
+              Offline / Low-Data Mode (Cached)
+            </label>
+          </div>
+
+          {voiceMsg && <span className="text-[11px] font-semibold text-orange-700">{voiceMsg}</span>}
+        </div>
       </div>
+
+      {/* Smart Best Pick Banner */}
+      {bestPick && (
+        <div className="bg-emerald-600 text-white rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+          <div className="font-bold">
+            ⭐ Best Pick: <span className="underline">{bestPick.name}</span> — {bestPick.free2W} 2W
+            spots free • {bestPick.dist} m walk • GaliPark Verified
+          </div>
+          <button onClick={() => setBestPick(null)} className="text-emerald-100 hover:text-white font-bold cursor-pointer">
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Map + Selected Lane Detail */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-3">
         <div className="lg:col-span-2 relative rounded-xl overflow-hidden border border-slate-200 shadow-sm bg-white">
-          <div ref={mapContainerRef} className="w-full h-[360px] sm:h-[440px]" />
+          {lowDataMode ? (
+            <div className="p-6 text-center space-y-2 bg-slate-50 min-h-[260px] flex flex-col items-center justify-center">
+              <WifiOff className="w-8 h-8 text-slate-500" />
+              <div className="text-sm font-bold text-slate-900">
+                Low-Data / Offline Mode Active
+              </div>
+              <p className="text-xs text-slate-600 max-w-md">
+                Map tiles paused to save mobile data. Showing last cached lane availability below.
+              </p>
+            </div>
+          ) : (
+            <div ref={mapContainerRef} className="w-full h-[360px] sm:h-[440px]" />
+          )}
+
           {/* Legend */}
           <div className="flex flex-wrap items-center gap-3 px-3 py-2 bg-slate-50 border-t border-slate-200 text-xs text-slate-700">
             <span className="inline-flex items-center gap-1.5">
@@ -247,17 +387,20 @@ export default function MapView({
             <span className="inline-flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-full bg-slate-500" /> {t.status.unverified}
             </span>
+            <span className="inline-flex items-center gap-1.5 text-red-700 font-semibold">
+              --- Main-Rd Congestion (SAMPLE)
+            </span>
           </div>
         </div>
 
         {/* Selected Lane Card */}
         {selectedLane && (
-          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between space-y-4">
-            <div className="space-y-3">
+          <div className="bg-white rounded-xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between space-y-3">
+            <div className="space-y-2.5">
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
-                    {t.hubs[selectedLane.hub]} • OSM Way #{selectedLane.osmId}
+                    {t.hubs[selectedLane.hub]} • OSM #{selectedLane.osmId}
                   </span>
                   <h3 className="text-base font-bold text-slate-900 leading-snug mt-0.5">
                     {selectedLane.name}
@@ -309,22 +452,22 @@ export default function MapView({
                 </div>
               </div>
 
-              {/* Capacity Counts */}
+              {/* Capacity Counts (2W-first) */}
               <div className="grid grid-cols-2 gap-2">
-                <div className="rounded-lg border border-slate-200 p-2.5 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
-                    <Bike className="w-4 h-4 text-slate-600" />
-                    <span className="text-xs font-medium text-slate-700">
+                <div className="rounded-lg border-2 border-orange-200 bg-orange-50/40 p-2.5 flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <Bike className="w-4 h-4 text-orange-600" />
+                    <span className="text-xs font-bold text-slate-800">
                       {t.labels.twoWheelers}
                     </span>
                   </div>
-                  <span className="text-sm font-extrabold text-slate-900">
-                    {selectedLane.free2W}/{selectedLane.cap2W}
+                  <span className="text-sm font-black text-slate-900">
+                    {effective2W}/{selectedLane.cap2W}
                   </span>
                 </div>
 
                 <div className="rounded-lg border border-slate-200 p-2.5 flex items-center justify-between">
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-1.5">
                     <Car className="w-4 h-4 text-slate-600" />
                     <span className="text-xs font-medium text-slate-700">
                       {t.labels.fourWheelers}
@@ -336,7 +479,23 @@ export default function MapView({
                 </div>
               </div>
 
-              <div className="text-xs bg-orange-50/70 border border-orange-100 rounded-lg p-2.5 text-slate-700">
+              {/* Senior/PwD + Prediction */}
+              <div className="space-y-1.5 text-[11px]">
+                {selectedLane.reservedSpots > 0 && (
+                  <div className="flex items-center gap-1.5 bg-sky-50 border border-sky-200 text-sky-900 font-semibold px-2.5 py-1.5 rounded-lg">
+                    <Accessibility className="w-3.5 h-3.5 text-sky-700 shrink-0" />
+                    <span>
+                      {selectedLane.reservedSpots} reserved spots for Senior Citizens &amp; PwD
+                    </span>
+                  </div>
+                )}
+                <div className="flex items-center gap-1.5 bg-slate-50 border border-slate-200 text-slate-700 px-2.5 py-1.5 rounded-lg">
+                  <CalendarClock className="w-3.5 h-3.5 text-orange-600 shrink-0" />
+                  <span>{selectedLane.prediction}</span>
+                </div>
+              </div>
+
+              <div className="text-xs bg-orange-50/70 border border-orange-100 rounded-lg p-2 text-slate-700">
                 <span className="font-semibold">{t.labels.legality}:</span>{' '}
                 {selectedLane.legalityNote}
               </div>
