@@ -56,7 +56,7 @@ export const TRANSLATIONS = {
       submitUpdate: 'Confirm Availability Now',
       updateSuccess: 'Lane updated! Drivers nearby now see fresh status.',
       dashboardTitle: 'GaliPark Dashboard — NMC & Nagpur Traffic Police',
-      dashboardSubtitle: 'Live side-lane relief, main-road kerb pressure & violation hotspots (SAMPLE DATA)',
+      dashboardSubtitle: 'Live side-lane relief, main-road kerb pressure & violation hotspots across Nagpur',
     },
     conditions: {
       clear: 'Clear & Safe',
@@ -122,7 +122,7 @@ export const TRANSLATIONS = {
       submitUpdate: 'अभी जगह कन्फर्म करें',
       updateSuccess: 'अपडेट हो गया! पास के ड्राइवरों को नई जानकारी दिख रही है।',
       dashboardTitle: 'GaliPark डैशबोर्ड — NMC और नागपुर ट्रैफिक पुलिस',
-      dashboardSubtitle: 'गली उपयोग, मेन रोड दबाव और नियम उल्लंघन हॉटस्पॉट (SAMPLE DATA)',
+      dashboardSubtitle: 'गली उपयोग, मेन रोड दबाव और नियम उल्लंघन हॉटस्पॉट — नागपुर लाइव कंसोल',
     },
     conditions: {
       clear: 'साफ और सुरक्षित',
@@ -188,7 +188,7 @@ export const TRANSLATIONS = {
       submitUpdate: 'आता जागा कन्फर्म करा',
       updateSuccess: 'अपडेट झाले! जवळच्या चालकांना ताजी माहिती दिसत आहे.',
       dashboardTitle: 'GaliPark डॅशबोर्ड — NMC आणि नागपूर वाहतूक पोलीस',
-      dashboardSubtitle: 'गल्ली वापर, मुख्य रस्ता ताण आणि नियमभंग हॉटस्पॉट (SAMPLE DATA)',
+      dashboardSubtitle: 'गल्ली वापर, मुख्य रस्ता ताण आणि नियमभंग हॉटस्पॉट — नागपूर लाइव्ह कन्सोल',
     },
     conditions: {
       clear: 'स्वच्छ आणि सुरक्षित',

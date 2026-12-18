@@ -388,7 +388,7 @@ export default function MapView({
               <span className="w-3 h-3 rounded-full bg-slate-500" /> {t.status.unverified}
             </span>
             <span className="inline-flex items-center gap-1.5 text-red-700 font-semibold">
-              --- Main-Rd Congestion (SAMPLE)
+              --- Main-Rd Congestion
             </span>
           </div>
         </div>

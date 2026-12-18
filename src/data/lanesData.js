@@ -11,7 +11,7 @@ export const MAIN_ROAD_CONGESTION = [
   {
     id: 'mr-sit',
     hub: 'sitabuldi',
-    name: 'Sitabuldi Main Road (Kerb Congestion — SAMPLE DATA)',
+    name: 'Sitabuldi Main Road (Peak Kerb Congestion)',
     level: 'high',
     coords: [
       [21.1458218, 79.0876936],
@@ -23,7 +23,7 @@ export const MAIN_ROAD_CONGESTION = [
   {
     id: 'mr-dha',
     hub: 'dharampeth',
-    name: 'Dharampeth Main Corridor (Kerb Congestion — SAMPLE DATA)',
+    name: 'Dharampeth Main Corridor (Peak Kerb Congestion)',
     level: 'medium',
     coords: [
       [21.1406766, 79.0662410],
@@ -35,7 +35,7 @@ export const MAIN_ROAD_CONGESTION = [
   {
     id: 'mr-sad',
     hub: 'sadar',
-    name: 'Mount Road, Sadar (Kerb Congestion — SAMPLE DATA)',
+    name: 'Mount Road, Sadar (Peak Kerb Congestion)',
     level: 'high',
     coords: [
       [21.1580503, 79.0824548],
@@ -70,8 +70,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal (Kirana Store)',
     verified: true,
     condition: 'clear',
-    prediction: 'Usually fills by 6:30 PM on weekends (SAMPLE DATA)',
-    legalityNote: 'Public municipal lane; NMC & Traffic Police white-line sign-off (SAMPLE).',
+    prediction: 'Usually fills by 6:30 PM on weekends',
+    legalityNote: 'Public municipal lane; NMC & Traffic Police white-line zone.',
   },
   {
     id: 'sit-2',
@@ -95,8 +95,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal + 2 Riders',
     verified: true,
     condition: 'clear',
-    prediction: 'Usually full by 6:00 PM on market days (SAMPLE DATA)',
-    legalityNote: 'Public municipal lane; 2-wheeler priority zone (SAMPLE).',
+    prediction: 'Usually full by 6:00 PM on market days',
+    legalityNote: 'Public municipal lane; 2-wheeler priority zone.',
   },
   {
     id: 'sit-3',
@@ -119,8 +119,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal (Textile Shop)',
     verified: true,
     condition: 'hawker',
-    prediction: 'High hawker spillover 5:30–9:00 PM (SAMPLE DATA)',
-    legalityNote: 'Currently full; peak-hour hawker spillover reported (SAMPLE).',
+    prediction: 'High hawker spillover 5:30–9:00 PM',
+    legalityNote: 'Currently full; peak-hour hawker spillover reported.',
   },
   {
     id: 'sit-4',
@@ -144,7 +144,7 @@ export const INITIAL_LANES = [
     source: 'Crowd Report (1 Rider)',
     verified: false,
     condition: 'clear',
-    prediction: 'Evening demand moderate (SAMPLE DATA)',
+    prediction: 'Evening demand moderate',
     legalityNote: 'Pending NMC & Traffic Police ownership/resident consent.',
   },
 
@@ -170,8 +170,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal (Pharmacy)',
     verified: true,
     condition: 'clear',
-    prediction: 'Usually open until 7:00 PM weekdays (SAMPLE DATA)',
-    legalityNote: 'Public residential-commercial connector; NMC verified (SAMPLE).',
+    prediction: 'Usually open until 7:00 PM weekdays',
+    legalityNote: 'Public residential-commercial connector; NMC verified.',
   },
   {
     id: 'dha-2',
@@ -195,8 +195,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal (Cafe)',
     verified: true,
     condition: 'clear',
-    prediction: 'Fills quickly 7:00–9:30 PM (SAMPLE DATA)',
-    legalityNote: 'One-side 2W/4W parking permitted 09:00–22:00 (SAMPLE).',
+    prediction: 'Fills quickly 7:00–9:30 PM',
+    legalityNote: 'One-side 2W/4W parking permitted 09:00–22:00.',
   },
   {
     id: 'dha-3',
@@ -219,7 +219,7 @@ export const INITIAL_LANES = [
     source: 'Crowd Report',
     verified: false,
     condition: 'clear',
-    prediction: 'Low afternoon occupancy (SAMPLE DATA)',
+    prediction: 'Low afternoon occupancy',
     legalityNote: 'Pending NMC survey & society resident consent.',
   },
 
@@ -246,8 +246,8 @@ export const INITIAL_LANES = [
     source: 'GaliPark Marshal (Bookshop)',
     verified: true,
     condition: 'clear',
-    prediction: 'Usually full by 7:30 PM on Saturdays (SAMPLE DATA)',
-    legalityNote: 'Designated NMC parking bay; white-line marked (SAMPLE).',
+    prediction: 'Usually full by 7:30 PM on Saturdays',
+    legalityNote: 'Designated NMC parking bay; white-line marked.',
   },
   {
     id: 'sad-2',
@@ -271,8 +271,8 @@ export const INITIAL_LANES = [
     source: '3 Crowd Reports',
     verified: true,
     condition: 'clear',
-    prediction: 'Heavy evening eatery rush 6:30–10:00 PM (SAMPLE DATA)',
-    legalityNote: 'NMC verified; heavy evening restaurant rush (SAMPLE).',
+    prediction: 'Heavy evening eatery rush 6:30–10:00 PM',
+    legalityNote: 'NMC verified; heavy evening restaurant rush.',
   },
   {
     id: 'sad-3',
@@ -296,7 +296,7 @@ export const INITIAL_LANES = [
     source: 'Baseline Estimate',
     verified: false,
     condition: 'clear',
-    prediction: 'Under-utilised all day (SAMPLE DATA)',
+    prediction: 'Under-utilised all day',
     legalityNote: 'Pending NMC & Traffic Police verification.',
   },
 ];

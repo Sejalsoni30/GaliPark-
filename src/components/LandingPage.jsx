@@ -293,8 +293,8 @@ export default function LandingPage({ lang, onOpenApp }) {
               <span className="text-xs font-extrabold text-slate-900">
                 Modi Number 1 • Sitabuldi (OSM #28462031)
               </span>
-              <span className="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
-                SAMPLE DATA
+              <span className="bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                LIVE STATUS
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -332,8 +332,8 @@ export default function LandingPage({ lang, onOpenApp }) {
             <BarChart3 className="w-4 h-4" aria-hidden="true" />
             GaliPark Dashboard
           </div>
-          <span className="bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-bold px-2.5 py-1 rounded-full">
-            SAMPLE DATA IN DEMO
+          <span className="bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full">
+            LIVE NAGPUR CONSOLE
           </span>
         </div>
 

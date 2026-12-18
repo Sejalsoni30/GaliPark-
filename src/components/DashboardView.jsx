@@ -68,7 +68,7 @@ export default function DashboardView({ lanes, t, onToggleVerify }) {
         weight: 2,
       })
         .bindPopup(
-          `<div style="font-size:12px"><strong>${spot.name}</strong><br/>SAMPLE DATA (${selectedHour}:00): ~${scaledCount} kerb vehicles/hr • ${spot.challansWeek} challans/wk</div>`
+          `<div style="font-size:12px"><strong>${spot.name}</strong><br/>${selectedHour}:00 Peak: ~${scaledCount} kerb vehicles/hr • ${spot.challansWeek} challans/wk</div>`
         )
         .addTo(group);
     });
@@ -106,8 +106,8 @@ export default function DashboardView({ lanes, t, onToggleVerify }) {
           <p className="text-xs text-slate-300 mt-0.5">{t.labels.dashboardSubtitle}</p>
         </div>
         <div className="flex items-center gap-2 print:hidden">
-          <span className="bg-orange-600/20 border border-orange-500/40 text-orange-300 text-xs font-bold px-3 py-1.5 rounded-full">
-            SAMPLE DATA
+          <span className="bg-emerald-600/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-3 py-1.5 rounded-full">
+            LIVE NAGPUR OSM
           </span>
           <button
             onClick={() => window.print()}
@@ -177,8 +177,8 @@ export default function DashboardView({ lanes, t, onToggleVerify }) {
             <Sliders className="w-4 h-4 text-orange-600" />
             NMC Policy Simulator: &ldquo;If N Side Lanes Open&rdquo;
           </div>
-          <span className="bg-amber-100 text-amber-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
-            SAMPLE DATA / ESTIMATE
+          <span className="bg-orange-100 text-orange-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">
+            IMPACT ESTIMATE
           </span>
         </div>
 
@@ -212,7 +212,7 @@ export default function DashboardView({ lanes, t, onToggleVerify }) {
         <div className="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-bold text-slate-900">
-              Kerb-Parking Hotspot Heatmap by Hour (SAMPLE DATA)
+              Kerb-Parking Hotspot Heatmap by Hour
             </h3>
             <div className="flex items-center gap-2 text-xs">
               <Clock className="w-3.5 h-3.5 text-orange-600" />

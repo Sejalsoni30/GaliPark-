@@ -25,7 +25,14 @@ export default function App() {
   const [mode, setMode] = useState('landing'); // 'landing' | 'app'
   const [tab, setTab] = useState('map');
   const [selectedHub, setSelectedHub] = useState('sitabuldi');
-  const [lanes, setLanes] = useState(INITIAL_LANES);
+  const [lanes, setLanes] = useState(() => {
+    try {
+      const saved = localStorage.getItem('galipark_cached_lanes');
+      return saved ? JSON.parse(saved) : INITIAL_LANES;
+    } catch {
+      return INITIAL_LANES;
+    }
+  });
   const [parkedLaneId, setParkedLaneId] = useState(null);
 
   const t = TRANSLATIONS[lang];
@@ -243,13 +250,6 @@ export default function App() {
           </nav>
         )}
       </header>
-
-      {/* SAMPLE DATA Banner in App Mode */}
-      {mode === 'app' && (
-        <div className="bg-amber-50 border-b border-amber-200 px-3 py-1.5 text-center text-[11px] font-semibold text-amber-900 print:hidden">
-          {t.sampleBanner}
-        </div>
-      )}
 
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">

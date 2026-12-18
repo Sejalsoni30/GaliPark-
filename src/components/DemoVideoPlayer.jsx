@@ -36,7 +36,7 @@ const SCENES = [
     caption: 'GaliPark Dashboard maps hourly kerb-pressure hotspots and lets NMC approve or revoke Verified lanes in one click.',
     icon: BarChart3,
     color: 'from-slate-700 to-slate-900',
-    badge: 'GaliPark Dashboard • SAMPLE DATA',
+    badge: 'GaliPark Dashboard • Nagpur',
   },
 ];
 
