@@ -12,7 +12,6 @@ import {
   BarChart3,
   Layers,
   Target,
-  Users,
   Github,
   ArrowRight,
   Bike,
@@ -397,30 +396,20 @@ export default function LandingPage({ lang, onOpenApp }) {
         </div>
       </section>
 
-      {/* 9. TEAM & GITHUB LINK */}
+      {/* 9. OPEN SOURCE & GITHUB LINK */}
       <section
-        id="team"
-        aria-labelledby="team-heading"
+        id="open-source"
+        aria-labelledby="open-source-heading"
         className="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs flex flex-wrap items-center justify-between gap-6"
       >
-        <div className="space-y-3">
+        <div className="space-y-2">
           <div className="flex items-center gap-2">
-            <Users className="w-5 h-5 text-orange-600" aria-hidden="true" />
-            <h2 id="team-heading" className="text-2xl font-extrabold text-slate-900">
+            <Github className="w-5 h-5 text-orange-600" aria-hidden="true" />
+            <h2 id="open-source-heading" className="text-2xl font-extrabold text-slate-900">
               {c.teamTitle}
             </h2>
           </div>
           <p className="text-sm text-slate-700">{c.teamDesc}</p>
-          <div className="flex flex-wrap gap-3 pt-1">
-            <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-              <div className="text-sm font-extrabold text-slate-900">Sejal Soni</div>
-              <div className="text-xs text-slate-600">Team Kinetix</div>
-            </div>
-            <div className="bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5">
-              <div className="text-sm font-extrabold text-slate-900">Meghansh Jhedu</div>
-              <div className="text-xs text-slate-600">Team Kinetix</div>
-            </div>
-          </div>
         </div>
 
         <a

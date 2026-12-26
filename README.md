@@ -10,7 +10,6 @@
 [![Languages](https://img.shields.io/badge/EN_|_हिं_|_मरा-Zero_Install-0F172A?style=for-the-badge)](#)
 [![Deploy](https://img.shields.io/badge/Vercel-Ready-000000?style=for-the-badge)](https://vercel.com/new)
 
-**Built by Team Kinetix:** **Sejal Soni** & **Meghansh Jhedu**  
 *Prepared for the Nagpur Municipal Corporation (NMC) & Nagpur City Traffic Police*
 
 </div>
@@ -91,6 +90,6 @@ Open `http://localhost:5173/`.
 
 <div align="center">
 
-**Team Kinetix** — Sejal Soni & Meghansh Jhedu · *Nagpur, India*
+**GaliPark** · *Nagpur, India*
 
 </div>

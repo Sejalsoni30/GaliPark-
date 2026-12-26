@@ -99,8 +99,8 @@ export const LANDING_COPY = {
       'Repeat-user rate & main-road travel speed',
       'Weekly main-road no-parking violation count',
     ],
-    teamTitle: 'Team & Open Source',
-    teamDesc: 'Built for Nagpur’s civic-tech challenge with open OpenStreetMap data.',
+    teamTitle: 'Open Source & Repository',
+    teamDesc: 'Built for Nagpur using open OpenStreetMap data.',
     githubLabel: 'View Source on GitHub',
   },
   hi: {
@@ -203,8 +203,8 @@ export const LANDING_COPY = {
       'दोबारा उपयोग दर और मेन रोड ट्रैफिक गति',
       'मेन रोड नो-पार्किंग चालान संख्या',
     ],
-    teamTitle: 'टीम और ओपन सोर्स',
-    teamDesc: 'OpenStreetMap के वास्तविक डेटा पर आधारित नागपुर सिविक-टेक पहल।',
+    teamTitle: 'ओपन सोर्स और कोड',
+    teamDesc: 'OpenStreetMap के वास्तविक डेटा पर आधारित नागपुर पहल।',
     githubLabel: 'GitHub पर कोड देखें',
   },
   mr: {
@@ -307,8 +307,8 @@ export const LANDING_COPY = {
       'पुन्हा वापर करणाऱ्यांचे प्रमाण व वाहतुकीचा वेग',
       'मुख्य रस्त्यावरील नो-पार्किंग चलन संख्या',
     ],
-    teamTitle: 'टीम आणि ओपन सोर्स',
-    teamDesc: 'OpenStreetMap च्या वास्तविक नकाशावर आधारित नागपूर सिव्हिक-टेक उपक्रम.',
+    teamTitle: 'ओपन सोर्स आणि कोड',
+    teamDesc: 'OpenStreetMap च्या वास्तविक नकाशावर आधारित नागपूर उपक्रम.',
     githubLabel: 'GitHub वर कोड पहा',
   },
 };
